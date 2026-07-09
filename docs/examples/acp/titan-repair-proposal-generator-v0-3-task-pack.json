@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-repair-proposal-generator-v0.3",
+  "title": "合体泰坦系统 Repair Proposal Generator v0.3",
+  "owner": "main-kurtty",
+  "assigned_profile": "main-kurtty",
+  "objective": "Turn the current Titan self-health radar into non-executing repair proposals with scope, risk, verification, rollback, and approval requirements.",
+  "context_policy": {
+    "chat_history": "do_not_include",
+    "long_docs": "link_only_until_needed",
+    "evidence": "paths_and_short_summaries_only",
+    "private_data": "forbidden"
+  },
+  "token_budget": {
+    "specialist_context_max_tokens": 1800,
+    "history_policy": "off_by_default",
+    "overflow_action": "summarize_then_continue"
+  },
+  "loop_budget": {
+    "max_rounds": 4,
+    "max_tool_calls": 18,
+    "max_wall_minutes": 20,
+    "stop_on_repeated_failure": true
+  },
+  "input_bundle": [
+    "docs/ops/TITAN_SELF_EVOLUTION_PROTOCOL_V0_1.md",
+    "docs/ops/TITAN_SELF_HEALTH_RADAR_V0_2.md",
+    "outputs/reports/titan-self-health-radar-v0.2.json",
+    ".harness/templates/titan-repair-proposal-generator.json",
+    "scripts/titan_self_health_radar.py"
+  ],
+  "expected_outputs": [
+    "scripts/titan_repair_proposal_generator.py",
+    "outputs/reports/titan-repair-proposal-generator-v0.3.json",
+    "outputs/reports/titan-repair-proposal-generator-v0.3.md"
+  ],
+  "output_schema": [
+    "protocol_id == titan-repair-proposal-generator-v0.3",
+    "source_radar.protocol_id == titan-self-health-radar-v0.2",
+    "repair_proposals contain one item per non-green radar domain",
+    "execution_allowed_now is false for every proposal",
+    "requires_fresh_approval is true for every proposal execution path",
+    "proposal_mode stays non-executing (review_only/docs_patch_candidate/approval_required)"
+  ],
+  "permission_envelope": {
+    "allowed": [
+      "Read repo-local Titan protocol, radar, template, and script artifacts",
+      "Run existing repo-local status generators",
+      "Write generated reports under outputs/reports/",
+      "Update repo-local docs/tests/checker artifacts for this slice"
+    ],
+    "forbidden": [
+      "No Hermes runtime/profile/config mutation",
+      "No Telegram send or specialist @mention",
+      "No service/gateway/profile restart",
+      "No secrets, .env, raw logs, sessions, memory databases, private Telegram content, or production rows",
+      "No backup, restore, cloud/offsite sync, production mutation, commit, archive, or repair patch application without Kurt approval"
+    ]
+  },
+  "verification": [
+    "python3 -m json.tool .harness/templates/titan-repair-proposal-generator.json >/tmp/titan-repair-proposal-template.json",
+    "python3 -m py_compile scripts/titan_repair_proposal_generator.py tests/test_harness_contract.py scripts/check_harness.py",
+    "python3 scripts/titan_repair_proposal_generator.py --format json",
+    "python3 scripts/titan_repair_proposal_generator.py --format markdown",
+    "python3 scripts/check_harness.py",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q -k 'titan_repair_proposal_generator'",
+    "git diff --check"
+  ],
+  "privacy_policy": {
+    "store_private_telegram_content": false,
+    "store_credentials": false,
+    "read_sessions_or_logs": false,
+    "write_formal_obsidian_archive": false
+  },
+  "archive_policy": {
+    "archive_permission_granted": false,
+    "requires_kurt_archive_command": true
+  },
+  "fan_in_evidence": [
+    "Generated proposal JSON path",
+    "Generated proposal Markdown path",
+    "Harness check output",
+    "Focused contract test output",
+    "Diff whitespace check output"
+  ]
+}

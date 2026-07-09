@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-review-packet-v0.8",
+  "status": "template",
+  "mode": "review_packet_draft",
+  "source_apply_execution": {
+    "path": "outputs/reports/titan-apply-execution-v0.7.json",
+    "required": true
+  },
+  "source_approval_summary": {
+    "overall_color": "unknown",
+    "overall_score": 0,
+    "approval_card_count": 0,
+    "pending_count": 0,
+    "granted_count": 0,
+    "warning_count": 0,
+    "error_count": 0
+  },
+  "source_apply_execution_summary": {
+    "overall_color": "unknown",
+    "overall_score": 0,
+    "receipt_count": 0,
+    "template_count": 0,
+    "execution_authorized_count": 0,
+    "execution_performed_count": 0,
+    "warning_count": 0,
+    "error_count": 0
+  },
+  "review_summary": {
+    "review_packet_count": 0,
+    "ready_for_human_review_count": 0,
+    "archive_ready_count": 0,
+    "needs_evidence_count": 0,
+    "recommended_next_step": "Kurt review after apply evidence inspection",
+    "review_color": "unknown"
+  },
+  "review_packets": [
+    {
+      "packet_id": "review-sandbox-worktree-hygiene",
+      "source_receipt_id": "receipt-approval-sandbox-worktree-hygiene",
+      "source_approval_card_id": "approval-sandbox-worktree-hygiene",
+      "source_candidate_id": "sandbox-worktree-hygiene",
+      "source_domain_id": "worktree_hygiene",
+      "source_domain_label": "Worktree hygiene",
+      "source_domain_color": "unknown",
+      "source_domain_score": 0,
+      "packet_state": "draft_for_human_review",
+      "review_state": "review_only",
+      "archive_ready": false,
+      "archive_permission_granted": false,
+      "requires_fresh_approval": true,
+      "title": "Review the Titan apply-execution evidence and confirm archive readiness",
+      "review_checklist": [],
+      "review_findings": [],
+      "archive_requirement": {
+        "fresh_kurt_approval_required": true,
+        "archive_gate": "Kurt review after apply evidence inspection",
+        "archive_scope": "repo-local Titan review only"
+      },
+      "archive_preview": [],
+      "rollback_plan": [],
+      "next_step": "Kurt review after apply evidence inspection",
+      "evidence_refs": [],
+      "source_observations": []
+    }
+  ],
+  "execution_boundary": {
+    "read_only": true,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_review_packets": false,
+    "creates_candidate_patches": false,
+    "applies_repairs": false,
+    "executes_patch_actions": false
+  },
+  "allowed_output_scope": [
+    "outputs/reports/titan-review-packet-v0.8.json",
+    "outputs/reports/titan-review-packet-v0.8.md"
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": []
+  },
+  "evidence_refs": [
+    "docs/ops/TITAN_SELF_EVOLUTION_PROTOCOL_V0_1.md",
+    "docs/ops/TITAN_APPLY_EXECUTION_LANE_V0_7.md",
+    "outputs/reports/titan-apply-execution-v0.7.json",
+    "scripts/titan_apply_execution.py"
+  ]
+}

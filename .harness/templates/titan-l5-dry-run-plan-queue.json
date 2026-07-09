@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-l5-dry-run-plan-queue-v0.1",
+  "status": "manual_dry_run_plan_queue",
+  "trigger": "manual_cli_only",
+  "runner": {
+    "script": "scripts/titan_l5_dry_run_plan_queue.py",
+    "daemon": false,
+    "cron": false,
+    "scheduler": false,
+    "runtime_hook": false
+  },
+  "outputs": [
+    "outputs/reports/titan-l5-dry-run-plan-queue-v0.1.json",
+    "outputs/reports/titan-l5-dry-run-plan-queue-v0.1.md"
+  ],
+  "plan_queue": [
+    "validate_harness_contract",
+    "validate_titan_control_status",
+    "validate_l5_runner_template_json"
+  ],
+  "execution_boundary": {
+    "manual_trigger_only": true,
+    "reads_approval_envelope": true,
+    "writes_repo_local_dry_run_queue": true,
+    "grants_approval": false,
+    "executes_actions": false,
+    "daemon_created": false,
+    "cron_created": false,
+    "scheduler_created": false,
+    "runtime_hook_created": false,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_candidate_patches": false,
+    "applies_repairs": false,
+    "self_approval_allowed": false,
+    "widens_allowlist": false
+  }
+}

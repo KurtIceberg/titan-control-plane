@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-sandbox-patch-lane-v0.4",
+  "status": "template",
+  "mode": "sandbox_candidate_outline",
+  "source_repair_report": {
+    "path": "outputs/reports/titan-repair-proposal-generator-v0.3.json",
+    "required": true
+  },
+  "source_repair_summary": {
+    "overall_color": "unknown",
+    "overall_score": 0,
+    "proposal_count": 0,
+    "approval_required_count": 0,
+    "warning_count": 0,
+    "error_count": 0
+  },
+  "lane_summary": {
+    "candidate_count": 0,
+    "sandbox_only": true,
+    "execution_allowed_now": false,
+    "requires_fresh_approval_count": 0,
+    "recommended_next_slice": "titan-verified-candidate-v0.5"
+  },
+  "sandbox_patch_candidates": [
+    {
+      "candidate_id": "sandbox-patch-worktree-hygiene",
+      "source_proposal_id": "repair-worktree-hygiene",
+      "source_domain_id": "worktree_hygiene",
+      "source_domain_label": "Worktree hygiene",
+      "source_domain_color": "unknown",
+      "source_domain_score": 0,
+      "candidate_state": "sandbox_outline_requires_approval",
+      "patch_state": "outline_only",
+      "sandbox_mode": "isolated_repo_worktree",
+      "priority": "medium",
+      "risk_level": "low",
+      "execution_allowed_now": false,
+      "requires_fresh_approval": true,
+      "candidate_patch_outline": [],
+      "planned_files": [],
+      "planned_commands": [],
+      "verification_plan": [],
+      "rollback_plan": [],
+      "stop_conditions": [],
+      "evidence_refs": []
+    }
+  ],
+  "execution_boundary": {
+    "read_only": true,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_candidate_patches": false,
+    "applies_repairs": false,
+    "executes_patch_actions": false
+  },
+  "allowed_output_scope": [
+    "outputs/reports/titan-sandbox-patch-lane-v0.4.json",
+    "outputs/reports/titan-sandbox-patch-lane-v0.4.md"
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": []
+  },
+  "evidence_refs": [
+    "docs/ops/TITAN_SELF_EVOLUTION_PROTOCOL_V0_1.md",
+    "docs/ops/TITAN_REPAIR_PROPOSAL_GENERATOR_V0_3.md",
+    "outputs/reports/titan-repair-proposal-generator-v0.3.json",
+    "scripts/titan_repair_proposal_generator.py"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-self-health-radar-v0.2",
+  "title": "合体泰坦系统 Self-Health Radar v0.2",
+  "owner": "main-kurtty",
+  "assigned_profile": "main-kurtty",
+  "objective": "Create a repo-local read-only health radar that observes the Titan system's self-evolution readiness without repairing or mutating runtime state.",
+  "context_policy": {
+    "chat_history": "do_not_include",
+    "long_docs": "link_only_until_needed",
+    "evidence": "paths_and_short_summaries_only",
+    "private_data": "forbidden"
+  },
+  "token_budget": {
+    "specialist_context_max_tokens": 1800,
+    "history_policy": "off_by_default",
+    "overflow_action": "summarize_then_continue"
+  },
+  "loop_budget": {
+    "max_rounds": 4,
+    "max_tool_calls": 18,
+    "max_wall_minutes": 20,
+    "stop_on_repeated_failure": true
+  },
+  "input_bundle": [
+    "docs/ops/TITAN_SELF_EVOLUTION_PROTOCOL_V0_1.md",
+    "docs/ops/TITAN_SELF_HEALTH_RADAR_V0_2.md",
+    ".harness/templates/titan-self-health-radar.json",
+    "scripts/harness_control_tower.py"
+  ],
+  "expected_outputs": [
+    "scripts/titan_self_health_radar.py",
+    "outputs/reports/titan-self-health-radar-v0.2.json",
+    "outputs/reports/titan-self-health-radar-v0.2.md"
+  ],
+  "output_schema": [
+    "protocol_id == titan-self-health-radar-v0.2",
+    "overall_color in green/yellow/red",
+    "health_domains include self_evolution_protocol, harness_control_tower, hermes_system_panel, second_brain_obsidian, runtime_boundaries, worktree_hygiene, repair_permission",
+    "boundaries keep all side-effect flags false",
+    "self_evolution_permissions keep auto_repair_enabled false and l5_enabled false"
+  ],
+  "permission_envelope": {
+    "allowed": [
+      "Read repo-local Harness docs/templates/scripts",
+      "Run existing repo-local status generators",
+      "Write generated reports under outputs/reports/",
+      "Update repo-local docs/tests/checker artifacts for this slice"
+    ],
+    "forbidden": [
+      "No Hermes runtime/profile/config mutation",
+      "No Telegram send or specialist @mention",
+      "No service/gateway/profile restart",
+      "No secrets, .env, raw logs, sessions, memory databases, private Telegram content, or production rows",
+      "No backup, restore, cloud/offsite sync, production mutation, commit, or archive without Kurt approval",
+      "No repair patch generation in v0.2"
+    ]
+  },
+  "verification": [
+    "python3 -m json.tool .harness/templates/titan-self-health-radar.json >/tmp/titan-radar-template.json",
+    "python3 -m py_compile scripts/titan_self_health_radar.py tests/test_harness_contract.py scripts/check_harness.py",
+    "python3 scripts/titan_self_health_radar.py --format json",
+    "python3 scripts/titan_self_health_radar.py --format markdown",
+    "python3 scripts/check_harness.py",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q -k 'titan_self_health_radar'",
+    "git diff --check"
+  ],
+  "privacy_policy": {
+    "store_private_telegram_content": false,
+    "store_credentials": false,
+    "read_sessions_or_logs": false,
+    "write_formal_obsidian_archive": false
+  },
+  "archive_policy": {
+    "archive_permission_granted": false,
+    "requires_kurt_archive_command": true
+  },
+  "fan_in_evidence": [
+    "Generated radar JSON path",
+    "Generated radar Markdown path",
+    "Harness check output",
+    "Focused contract test output",
+    "Diff whitespace check output"
+  ]
+}

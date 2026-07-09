@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-l5-routine-evolution-runner-v0.1",
+  "safety_layer_id": "titan-l5-kill-switch-audit-ledger-v0.1",
+  "status": "manual_runner",
+  "mode": "manual_routine_audit_packet",
+  "trigger": "manual_cli_only",
+  "runner": {
+    "script": "scripts/titan_l5_routine_evolution_runner.py",
+    "default_command": "python3 scripts/titan_l5_routine_evolution_runner.py --format json",
+    "daemon": false,
+    "cron": false,
+    "scheduler": false,
+    "runtime_hook": false
+  },
+  "outputs": [
+    "outputs/reports/titan-l5-routine-evolution-runner-v0.1.json",
+    "outputs/reports/titan-l5-routine-evolution-runner-v0.1.md",
+    "outputs/reports/titan-l5-audit-ledger.jsonl"
+  ],
+  "kill_switch": {
+    "path": ".harness/titan/kill-switch.json",
+    "missing_file_default_enabled": false,
+    "malformed_file_fails_closed": true,
+    "enabled_blocks_allowlisted_checks": true
+  },
+  "budget": {
+    "default_max_actions": 3,
+    "budget_failure_executes_zero_actions": true
+  },
+  "check_allowlist": [
+    "harness_check",
+    "titan_control_status_smoke",
+    "l5_runner_template_json_check"
+  ],
+  "approval_required_for_checks": {
+    "execute_checks_flag": true,
+    "approved_by": "Kurt",
+    "approval_scope_contains": "titan-l5-routine-evolution-runner-v0.1"
+  },
+  "execution_boundary": {
+    "manual_trigger_only": true,
+    "writes_repo_local_audit_packet": true,
+    "writes_audit_ledger": true,
+    "daemon_created": false,
+    "cron_created": false,
+    "scheduler_created": false,
+    "runtime_hook_created": false,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_candidate_patches": false,
+    "applies_repairs": false,
+    "self_approval_allowed": false,
+    "widens_allowlist": false
+  },
+  "stop_lines": [
+    "runtime_or_profile_config_mutation",
+    "telegram_send_or_specialist_mention",
+    "service_restart",
+    "secrets_private_data_raw_logs_sessions_memory_db_reads",
+    "patch_or_repair_apply",
+    "backup_restore_cloud_sync_production_mutation",
+    "commit_push_release_deploy_archive",
+    "self_approval_or_allowlist_widening",
+    "daemon_cron_scheduler_runtime_hook_creation",
+    "kill_switch_enabled"
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": []
+  }
+}

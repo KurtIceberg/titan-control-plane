@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-self-evolution-closed-loop-v1.0",
+  "status": "template",
+  "mode": "closed_loop_summary",
+  "source_titan_chain": {
+    "path": "outputs/reports/titan-review-packet-v0.8.json",
+    "required": true
+  },
+  "source_chain_summary": {
+    "overall_color": "unknown",
+    "overall_score": 0,
+    "stage_count": 0,
+    "verified_stage_count": 0,
+    "historical_warning_count": 0,
+    "error_count": 0
+  },
+  "loop_summary": {
+    "self_evolution_loop_complete": false,
+    "human_gate_required": true,
+    "archive_permission_granted": false,
+    "stop_after_first_successful_loop": true,
+    "recommended_next_step": "Manual review of the archived Titan closed loop",
+    "closed_loop_color": "unknown"
+  },
+  "loop_stages": [],
+  "execution_boundary": {
+    "read_only": true,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_candidate_patches": false,
+    "creates_review_packets": false,
+    "applies_repairs": false,
+    "executes_patch_actions": false
+  },
+  "allowed_output_scope": [
+    "outputs/reports/titan-self-evolution-closed-loop-v1.0.json",
+    "outputs/reports/titan-self-evolution-closed-loop-v1.0.md"
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": []
+  },
+  "evidence_refs": [
+    "docs/ops/TITAN_SELF_EVOLUTION_CLOSED_LOOP_V1_0.md",
+    "outputs/reports/titan-review-packet-v0.8.json",
+    "scripts/titan_review_packet.py"
+  ]
+}

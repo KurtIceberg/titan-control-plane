@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-l5-health-digest-v0.1",
+  "title": "Titan L5.3 Health Digest v0.1",
+  "owner": "main-kurtty",
+  "assigned_profile": "main-kurtty",
+  "objective": "Create a manual health digest runner that summarizes current Titan/Harness state and recent metadata-only L5 audit ledger records without executing actions or opening automation gates.",
+  "context_policy": {
+    "chat_history": "do_not_include",
+    "long_docs": "link_only_until_needed",
+    "evidence": "paths_and_short_summaries_only",
+    "private_data": "forbidden"
+  },
+  "expected_outputs": [
+    "docs/ops/TITAN_L5_HEALTH_DIGEST_V0_1.md",
+    ".harness/templates/titan-l5-health-digest.json",
+    "docs/examples/acp/titan-l5-health-digest-v0-1-task-pack.json",
+    "scripts/titan_l5_health_digest.py",
+    "tests/test_harness_contract.py",
+    "scripts/check_harness.py"
+  ],
+  "output_schema": [
+    "protocol_id == titan-l5-health-digest-v0.1",
+    "mode == manual_health_digest",
+    "trigger == manual_cli",
+    "digest_summary.health_color is present",
+    "ledger.summary.stop_reason_counts is present",
+    "execution_boundary.manual_trigger_only is true",
+    "execution_boundary.reads_audit_ledger is true",
+    "execution_boundary.writes_repo_local_digest is true",
+    "execution_boundary.executes_actions is false",
+    "all mutation side-effect flags are false"
+  ],
+  "permission_envelope": {
+    "allowed": [
+      "Read metadata-only L5 audit ledger rows under outputs/reports/",
+      "Build current Titan/Harness summaries in memory",
+      "Write repo-local digest reports under outputs/reports/",
+      "Update repo-local docs/templates/tests"
+    ],
+    "forbidden": [
+      "No action/check execution",
+      "No daemon, cron, scheduler, runtime hook, or always-on loop",
+      "No arbitrary shell commands",
+      "No Hermes runtime/profile/config mutation",
+      "No Telegram send or specialist @mention",
+      "No service/gateway/profile restart",
+      "No secrets, .env, raw logs, sessions, memory databases, private Telegram content, or production rows",
+      "No patch creation, repair application, backup, restore, cloud/offsite sync, production mutation, commit, or archive without Kurt saying 归档",
+      "No self-approval, approval escalation, or allowlist widening"
+    ]
+  },
+  "verification": [
+    "python3 -m json.tool .harness/templates/titan-l5-health-digest.json",
+    "python3 -m json.tool docs/examples/acp/titan-l5-health-digest-v0-1-task-pack.json",
+    "python3 -m py_compile scripts/titan_l5_health_digest.py scripts/check_harness.py tests/test_harness_contract.py",
+    "python3 scripts/titan_l5_health_digest.py --format json --no-write",
+    "python3 scripts/titan_l5_health_digest.py --format markdown --no-write",
+    "python3 scripts/titan_l5_health_digest.py --format json",
+    "python3 scripts/check_harness.py",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q -k 'titan_l5_health_digest'",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q",
+    "git diff --check"
+  ],
+  "privacy_policy": {
+    "store_private_telegram_content": false,
+    "store_credentials": false,
+    "read_sessions_or_logs": false,
+    "write_formal_obsidian_archive": false
+  },
+  "archive_policy": {
+    "archive_permission_granted": false,
+    "requires_kurt_archive_command": true
+  }
+}

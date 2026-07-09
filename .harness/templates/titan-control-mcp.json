@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-control-mcp-v0.4",
+  "status": "template",
+  "transport": "stdio",
+  "mode": "control_plane_mcp_with_human_approved_limited_actions",
+  "server": {
+    "script": "scripts/titan_control_mcp.py",
+    "command": "python3 scripts/titan_control_mcp.py",
+    "network_listener": false,
+    "daemon_registration": false
+  },
+  "tools": [
+    "titan_status",
+    "titan_progress",
+    "titan_health_check",
+    "titan_repair_proposal",
+    "titan_approval_card",
+    "titan_limited_action",
+    "harness_control_tower",
+    "titan_review_packet"
+  ],
+  "capabilities": {
+    "generates_repair_proposals": true,
+    "generates_approval_cards": true,
+    "proposal_mode": "non_executing_draft",
+    "approval_card_mode": "non_approving_draft",
+    "requires_fresh_approval_before_apply": true,
+    "writes_reports": false,
+    "writes_approval_cards": false,
+    "grants_approval": false,
+    "runs_limited_repo_local_actions": true,
+    "requires_valid_human_approval_for_limited_actions": true,
+    "applies_repairs": false
+  },
+  "limited_action_allowlist": [
+    "harness_check",
+    "titan_status_smoke",
+    "titan_approval_card_smoke",
+    "titan_control_mcp_template_json_check"
+  ],
+  "execution_boundary": {
+    "read_only": true,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_candidate_patches": false,
+    "creates_review_packets": false,
+    "writes_approval_cards": false,
+    "grants_approval": false,
+    "applies_repairs": false,
+    "executes_patch_actions": false
+  },
+  "allowed_output_scope": [
+    "stdout JSON-RPC responses",
+    "developer smoke stdout",
+    "non-executing draft repair proposals in MCP responses",
+    "non-approving approval card objects in MCP responses",
+    "sanitized/truncated output previews from approved allowlisted repo-local checks"
+  ],
+  "forbidden_inputs": [
+    "arbitrary shell command arguments",
+    "secret values",
+    "raw log/session/memory database selectors",
+    "runtime mutation requests",
+    "apply/repair/commit/restart requests",
+    "approval grant requests outside explicit limited-action approval payloads"
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": []
+  },
+  "evidence_refs": [
+    "docs/ops/TITAN_CONTROL_MCP_V0_4.md",
+    "scripts/titan_control_mcp.py",
+    "docs/ops/TITAN_CONTROL_MCP_V0_3.md",
+    "docs/ops/TITAN_REPAIR_PROPOSAL_GENERATOR_V0_3.md",
+    "scripts/titan_repair_proposal_generator.py",
+    "scripts/titan_self_health_radar.py",
+    "scripts/harness_control_tower.py"
+  ]
+}

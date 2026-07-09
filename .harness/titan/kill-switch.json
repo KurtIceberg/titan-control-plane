@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "reason": "Default off. Set enabled=true to stop Titan L5 routine runner checks before any allowlisted execution.",
+  "updated_by": "main-kurtty",
+  "updated_at": null
+}

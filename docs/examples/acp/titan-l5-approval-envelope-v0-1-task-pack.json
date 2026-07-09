@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-l5-approval-envelope-v0.1",
+  "title": "Titan L5.5 Approval Envelope v0.1",
+  "objective": "Generate explicit approval-envelope artifacts from L5.4 review packet without granting approval or executing actions.",
+  "expected_outputs": [
+    "docs/ops/TITAN_L5_APPROVAL_ENVELOPE_V0_1.md",
+    ".harness/templates/titan-l5-approval-envelope.json",
+    "docs/examples/acp/titan-l5-approval-envelope-v0-1-task-pack.json",
+    "scripts/titan_l5_approval_envelope.py"
+  ],
+  "output_schema": [
+    "protocol_id == titan-l5-approval-envelope-v0.1",
+    "approval_summary.approved is false",
+    "approval_summary.execution_allowed_now is false",
+    "approval_summary.generated_card_is_not_approval is true",
+    "execution_boundary.grants_approval is false",
+    "execution_boundary.executes_actions is false"
+  ],
+  "permission_envelope": {
+    "allowed": ["Write repo-local approval envelope artifacts"],
+    "forbidden": ["No approval grant", "No action execution", "No runtime mutation", "No Telegram", "No restart", "No private data", "No commit/archive without 归档"]
+  },
+  "privacy_policy": {"store_private_telegram_content": false, "store_credentials": false},
+  "archive_policy": {"archive_permission_granted": false, "requires_kurt_archive_command": true}
+}

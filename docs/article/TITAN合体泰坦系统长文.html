@@ -1,0 +1,511 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TITAN 合体泰坦系统</title><style>
+body{margin:0;background:#020617;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",Arial,sans-serif;line-height:1.78}main{max-width:980px;margin:auto;padding:44px 20px}article{background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.25);border-radius:28px;padding:30px}h1{font-size:42px;line-height:1.18}h2{margin-top:56px}h3{margin-top:34px}img{width:100%;border-radius:22px;margin:18px 0 32px;border:1px solid rgba(148,163,184,.22);box-shadow:0 22px 56px rgba(0,0,0,.28)}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid rgba(148,163,184,.2);padding:10px}pre{background:#020617;padding:16px;border-radius:14px;overflow:auto}blockquote{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.24);border-radius:18px;padding:18px 22px}code{color:#d1fae5}
+</style></head><body><main><article><h1 id="titan-hermes-ai">TITAN 合体泰坦系统：我在 Hermes 上长出来的一套个人 AI 控制方案</h1>
+<p><img alt="TITAN 官方控制台页头" src="./titan-console-header-official.jpg" /></p>
+<p>这张复古终端风格的 <strong>TITAN 控制台页头</strong>，是 TITAN 当前视觉识别里最接近“系统入口”的一张图。它用透明 ANSI、像素风、生化标记、磷光黄、终端扫描线和 <code>Terminal Intelligence / Tactical Agent Network</code> 的标题语言，把 TITAN 的气质先定了下来：它不是普通产品海报，而是一块可被接入、可被读取、可被执行前审查的系统铭牌。</p>
+<p><img alt="TITAN 合体泰坦系统主视觉" src="./titan-lizard-hero-final.png" /></p>
+<p><img alt="Kurt 白色蜥蜴 × TITAN 泰坦机甲系列总览" src="./lizard-mecha-series/kurt-white-lizard-titan-mecha-contact-sheet.png" /></p>
+<p>这一组新的 <strong>泰坦机甲风格</strong> 插图，以我的白色蜥蜴头像为 identity anchor，重新生成了四个更成熟、更重装、更接近 TITAN 系统气质的角色场景：泰坦机甲指挥官、控制核心战甲、审批门重装守卫、L5 进化装甲。它们分别对应 TITAN 的四个硬核切面：控制、装甲化、守门、受控进化。</p>
+<p><img alt="TITAN 长文插图套装总览" src="./article-illustrations/titan-article-illustrations-contact-sheet.png" /></p>
+<p>这套长文插图专门对应本文的叙事结构：从 Hermes 底座、TITAN 承重结构、当前系统状态，到证据脊柱、人类审批门和未来个人 AI 操作系统。视觉统一为 <strong>白色蜥蜴泰坦机甲 + TITAN 控制台系统铭牌 + 工业科幻控制系统</strong>。</p>
+<blockquote>
+<p><strong>TITAN 不是一个单纯的工具，也不是一个无限自治的 AI 助手。</strong><br />
+它更像是我在 Hermes Agent 这套系统上，逐步衍生出来的一套个人 AI 操作系统原型：有控制塔，有证据链，有审批门，有安全边界，也有一个正在形成的自我进化协议。</p>
+</blockquote>
+<p>如果说普通 AI 助手解决的是“我现在问一句，它现在答一句”，那么 TITAN 试图解决的是另一个层级的问题：</p>
+<ul>
+<li>一个长期运行的个人 AI 系统如何知道自己在做什么？</li>
+<li>它如何把每一步操作留下证据，而不是只留下聊天记录？</li>
+<li>它如何在越来越强的自动化能力面前，仍然保持人类最终控制权？</li>
+<li>它如何从一次次人工操作里沉淀出可复用的流程、审查机制和未来升级路线？</li>
+</ul>
+<p>这就是 TITAN 的起点。</p>
+<hr />
+<h2 id="titan-hermes">一、TITAN 从哪里来：Hermes 不是终点，而是底座</h2>
+<p><img alt="Hermes 底座与 TITAN 诞生" src="./article-illustrations/01-origin-hermes-foundation.final-16x9.png" /></p>
+<p>TITAN 的根基是 <strong>Hermes Agent</strong>。</p>
+<p>Hermes 给了我一个非常重要的底座：</p>
+<ul>
+<li>它能通过工具读取、写入、搜索本地文件；</li>
+<li>它能调用终端、脚本、Git、CLI；</li>
+<li>它有 Skills，可以把经验固化成可复用工作流；</li>
+<li>它有 Memory，可以跨会话保存长期偏好与环境事实；</li>
+<li>它能连接 Telegram、Discord、X、Obsidian、本地项目、cron、MCP 等外部通道；</li>
+<li>它不是单一聊天框，而是一个具备工具行动能力的代理系统。</li>
+</ul>
+<p>但当一个系统拥有越来越多工具时，一个新问题会出现：<strong>工具越多，越需要秩序。</strong></p>
+<p>否则 AI 很容易变成一个“什么都能碰一点”的混乱体：今天改文档，明天跑脚本，后天写配置，再往后甚至可能触及账号、社群、服务、密钥、归档、发布、自动修复。</p>
+<p>于是我开始意识到：</p>
+<blockquote>
+<p>真正关键的不是让 AI “更能干”，而是让 AI 的能力被结构化、边界化、证据化、审批化。</p>
+</blockquote>
+<p>TITAN 就是在这个判断上长出来的。</p>
+<p>它不是要替代 Hermes，而是在 Hermes 之上增加一层更硬的控制结构：</p>
+<pre><code class="language-text">Hermes 提供行动能力；
+TITAN 提供控制秩序。
+</code></pre>
+<hr />
+<h2 id="titan">二、为什么叫 TITAN：不是巨人崇拜，而是承重结构</h2>
+<p><img alt="TITAN 承重结构" src="./article-illustrations/02-load-bearing-titan-structure.final-16x9.png" /></p>
+<p>“泰坦”这个名字听起来很大，但我对它的理解不是“无所不能的 AI 巨神”。</p>
+<p>在我的设想里，TITAN 更像一个承重结构：</p>
+<ul>
+<li>它承接 Hermes 的工具能力；</li>
+<li>它承接 Obsidian 与第二大脑的知识结构；</li>
+<li>它承接 Harness 的验证、状态、任务包和证据链；</li>
+<li>它承接未来多分身、多代理、多社媒、多项目之间的协调压力；</li>
+<li>它也承接我作为人类操作者的最终判断权。</li>
+</ul>
+<p>所以 TITAN 不是一个“放开就自动跑”的怪物，而是一台有骨架、有神经、有刹车、有黑匣子的机器。</p>
+<p>我自己的化身是蜥蜴。这个意象对 TITAN 很重要。</p>
+<p>蜥蜴不是神兽，不靠一口火焰解决问题。它的能力更接近：</p>
+<ul>
+<li><strong>观察环境</strong>：对温度、光线、危险极敏感；</li>
+<li><strong>贴地行动</strong>：不飘在概念里，而是在真实地面移动；</li>
+<li><strong>蜕皮更新</strong>：周期性抛弃旧壳，保留生命结构；</li>
+<li><strong>断尾求生</strong>：必要时牺牲局部，保护主体；</li>
+<li><strong>再生能力</strong>：从损伤里恢复，但不是盲目扩张。</li>
+</ul>
+<p>这正好对应 TITAN 的系统哲学：</p>
+<blockquote>
+<p>不是追求失控的强大，而是追求可审计、可恢复、可进化的强大。</p>
+</blockquote>
+<hr />
+<h2 id="titan_1">三、当前 TITAN 的真实状态</h2>
+<p><img alt="当前 TITAN 状态控制室" src="./article-illustrations/03-current-status-control-room.final-16x9.png" /></p>
+<p>截至当前状态检查，TITAN 已经不是一个纯概念。它已经形成了多个可运行、可检查、可审查的模块。</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Titan Control MCP</td>
+<td><code>v0.4</code>，可提供状态、进度、健康、审查包、审批卡等只读控制面</td>
+</tr>
+<tr>
+<td>Closed Loop v1.0</td>
+<td><code>PASS</code>，8/8 阶段已验证，进度 100%</td>
+</tr>
+<tr>
+<td>Health Radar</td>
+<td><code>PASS</code>，当前为 yellow / 94.29</td>
+</tr>
+<tr>
+<td>Human Gate</td>
+<td>必须保留，任何执行、修复、归档都需要 Kurt 明确批准</td>
+</tr>
+<tr>
+<td>L5 基线</td>
+<td>manual-gated baseline complete，但更高自治未开启</td>
+</tr>
+<tr>
+<td>当前主要警报</td>
+<td>Worktree hygiene 为 yellow，存在 2 个 dirty entries</td>
+</tr>
+</tbody>
+</table>
+<p>这意味着 TITAN 已经具备一个非常关键的雏形：</p>
+<pre><code class="language-text">能观察当前系统状态，
+能诊断风险点，
+能生成审查包，
+能生成审批卡，
+能定义下一步验证，
+但不会绕过人类审批自动执行。
+</code></pre>
+<p>这正是我想要的方向。</p>
+<hr />
+<h2 id="titan_2">四、TITAN 的专业架构</h2>
+<p><img alt="TITAN 证据脊柱与审计锻造" src="./article-illustrations/04-evidence-spine-audit-forge.final-16x9.png" /></p>
+<p><img alt="TITAN 合体泰坦系统专业结构架构图" src="./titan-architecture-diagram.png" /></p>
+<p>TITAN 的结构可以分成七个核心层。</p>
+<h3 id="1-hermes">1. Hermes 基座层</h3>
+<p>这是 TITAN 的能力来源。</p>
+<p>Hermes 提供：</p>
+<ul>
+<li>模型调用；</li>
+<li>工具调用；</li>
+<li>文件系统操作；</li>
+<li>终端与脚本执行；</li>
+<li>Skills 与 Memory；</li>
+<li>Telegram / Discord / X 等平台通道；</li>
+<li>本地项目与 Obsidian 访问能力。</li>
+</ul>
+<p>没有 Hermes，TITAN 就没有行动能力。</p>
+<p>但 TITAN 不直接等同于 Hermes。TITAN 是我在 Hermes 上加的一层“控制平面”。</p>
+<h3 id="2-titan-control-core">2. Titan Control Core</h3>
+<p>这是 TITAN 的控制核心。</p>
+<p>它目前通过 <code>titan_control_mcp.py</code> 暴露出一组工具化控制面：</p>
+<ul>
+<li><code>titan_status</code>：总体状态；</li>
+<li><code>titan_progress</code>：阶段进度；</li>
+<li><code>titan_health_check</code>：健康雷达；</li>
+<li><code>titan_review_packet</code>：审查包；</li>
+<li><code>titan_approval_card</code>：审批卡；</li>
+<li><code>titan_limited_action</code>：在明确批准下执行极少数 allowlisted 验证动作；</li>
+<li><code>harness_control_tower</code>：读取 Harness 控制塔摘要。</li>
+</ul>
+<p>这个控制核心的关键不在于“功能多”，而在于：每一个工具都必须声明边界。</p>
+<p>它明确说清楚自己是否会：</p>
+<ul>
+<li>修改 Hermes runtime；</li>
+<li>发送 Telegram；</li>
+<li>重启服务；</li>
+<li>读取隐私数据；</li>
+<li>备份/恢复/云同步；</li>
+<li>commit 或归档；</li>
+<li>创建补丁；</li>
+<li>执行修复；</li>
+<li>授予批准。</li>
+</ul>
+<p>当前这些危险动作都保持关闭。</p>
+<h3 id="3-evidence-spine">3. Evidence Spine：证据脊柱</h3>
+<p>TITAN 不应该只依赖聊天上下文。</p>
+<p>聊天是流动的，但系统治理需要证据。</p>
+<p>所以 TITAN 引入了证据脊柱的思想：</p>
+<pre><code class="language-text">Markdown Truth Layer
+    ↓
+SQLite / JSONL Audit State
+    ↓
+Rebuildable Index
+    ↓
+Control Tower / Health Radar / Obsidian / 第二大脑
+</code></pre>
+<p>这条脊柱的原则是：</p>
+<ul>
+<li>Markdown 是人类可读、可 diff、可审查的真相层；</li>
+<li>SQLite / JSONL 负责状态、队列、审计和事件记录；</li>
+<li>搜索索引可以重建，不作为唯一真相；</li>
+<li>Obsidian 与第二大脑承担长期知识结构，但不复制敏感私有内容；</li>
+<li>所有证据尽量保留来源路径，而不是到处复制原文。</li>
+</ul>
+<p>这让 TITAN 不再只是“说过什么”，而是“留下了什么证据”。</p>
+<h3 id="4-human-gate">4. Human Gate：人类审批门</h3>
+<p><img alt="Human Gate 与安全边界" src="./article-illustrations/05-human-gate-safety-boundary.final-16x9.png" /></p>
+<p>这是 TITAN 最重要的安全设计之一。</p>
+<p>TITAN 当前可以生成 approval card，但生成审批卡本身不等于批准。</p>
+<p>真正的批准必须来自我，也就是 Kurt。</p>
+<p>例如：</p>
+<pre><code class="language-text">生成 approval card：不是批准
+草拟 review packet：不是批准
+生成 dry-run queue：不是批准
+准备 one-shot routine：不是批准
+</code></pre>
+<p>只有我明确说出批准范围、批准人、scope、action IDs、max-actions 等条件时，TITAN 才能进入有限执行。</p>
+<p>这避免了一个非常危险的问题：AI 自己生成理由，然后自己批准自己。</p>
+<p>在 TITAN 里，<strong>self-approval 永远不应该成立。</strong></p>
+<h3 id="5-safety-boundary">5. Safety Boundary：安全边界</h3>
+<p>TITAN 的安全边界不是写在口头承诺里，而是写进协议、脚本、报告和字段里。</p>
+<p>当前明确禁止：</p>
+<ul>
+<li>自动读取 <code>.env</code>、密钥、token、私钥；</li>
+<li>自动读取私人 Telegram 原文、原始日志、原始 session、memory DB；</li>
+<li>自动修改 Hermes profile/config/runtime；</li>
+<li>自动重启 gateway 或服务；</li>
+<li>自动发送 Telegram、DM、群通知；</li>
+<li>自动创建/应用修复补丁；</li>
+<li>自动备份、恢复、云同步；</li>
+<li>自动 commit、push、release、deploy、archive；</li>
+<li>自动升级自己的权限边界。</li>
+</ul>
+<p>这是 TITAN 与“失控自动化”的分界线。</p>
+<h3 id="6-l5-manual-evolution">6. L5 Manual Evolution：手动门控进化</h3>
+<p>L5 是 TITAN 最敏感也最有想象力的部分。</p>
+<p>它不是一开始就开启自动修复，而是被拆成一个非常细的阶梯。</p>
+<p><img alt="TITAN L5 手动门控进化路线" src="./titan-l5-ladder-diagram.png" /></p>
+<p>当前的 L5 结构是：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>名称</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5.0</td>
+<td>Routine Evolution Autopilot</td>
+<td>设计-only，只定义未来路线，不开启自动驾驶</td>
+</tr>
+<tr>
+<td>L5.1</td>
+<td>Routine Evolution Runner</td>
+<td>手动心跳，观察并生成审计包</td>
+</tr>
+<tr>
+<td>L5.2</td>
+<td>Kill Switch + Audit Ledger</td>
+<td>杀开关与黑匣子，异常 fail-closed</td>
+</tr>
+<tr>
+<td>L5.3</td>
+<td>Health Digest</td>
+<td>汇总健康、审计窗口与 stop reason</td>
+</tr>
+<tr>
+<td>L5.4</td>
+<td>Review Packet Draft</td>
+<td>生成人类可审查的决策包</td>
+</tr>
+<tr>
+<td>L5.5</td>
+<td>Approval Envelope</td>
+<td>生成审批纸面，但不等于批准</td>
+</tr>
+<tr>
+<td>L5.6</td>
+<td>Dry-run Plan Queue</td>
+<td>展示未来可跑计划，但不执行</td>
+</tr>
+<tr>
+<td>L5.7</td>
+<td>One-shot Routine</td>
+<td>明确批准后，只运行固定 allowlist 验证</td>
+</tr>
+<tr>
+<td>L5.8</td>
+<td>Soak Runbook</td>
+<td>L5 手动门控基线完成，定义后续 soak 要求</td>
+</tr>
+</tbody>
+</table>
+<p>这套结构背后有一个核心判断：</p>
+<blockquote>
+<p>自动化不是一个开关，而是一条需要审计、 soak、回滚、停止线的进化曲线。</p>
+</blockquote>
+<h3 id="7-outputs">7. Outputs：面向人类的系统产物</h3>
+<p>TITAN 不是只在后台跑脚本，它会把系统状态转化为人类可审查的产物。</p>
+<p>包括：</p>
+<ul>
+<li>Health Digest；</li>
+<li>Review Packet；</li>
+<li>Approval Envelope；</li>
+<li>Dry-run Queue；</li>
+<li>One-shot Report；</li>
+<li>Audit Ledger；</li>
+<li>Soak Runbook；</li>
+<li>Obsidian 中的长期知识与协议文档。</li>
+</ul>
+<p>这让人类不需要从大量日志里猜系统发生了什么，而是可以直接读结构化报告。</p>
+<hr />
+<h2 id="titan_3">五、创造 TITAN 的心路历程</h2>
+<p>TITAN 不是一夜之间设计出来的。</p>
+<p>它更像是我在使用 Hermes 的过程中，被真实问题一步步逼出来的。</p>
+<h3 id="_1">第一阶段：我需要一个更强的助手</h3>
+<p>最开始，我想要的是一个能够真正做事的 AI 助手。</p>
+<p>它不只是回答问题，而是能：</p>
+<ul>
+<li>管文件；</li>
+<li>写脚本；</li>
+<li>查项目；</li>
+<li>处理 Obsidian；</li>
+<li>协助社媒运营；</li>
+<li>接入 Telegram、Discord、X；</li>
+<li>管理长期资料与敏感边界。</li>
+</ul>
+<p>Hermes 让我看到了这个方向的可能性。</p>
+<h3 id="_2">第二阶段：我意识到“能做事”之后，最大问题是“怎么管”</h3>
+<p>当 AI 能读文件、跑终端、写内容、调工具之后，风险也同时上升。</p>
+<p>一个没有治理结构的强力助手，长期看并不安全。</p>
+<p>它可能：</p>
+<ul>
+<li>没有清晰上下文就扩大任务；</li>
+<li>把一次性判断当成长期事实；</li>
+<li>在没有授权时越界；</li>
+<li>把聊天结论误当成系统证据；</li>
+<li>生成了看似完整但不可审计的结果；</li>
+<li>让人类无法判断它到底做了什么。</li>
+</ul>
+<p>于是我的关注点从“让它更强”变成了“让它可控地变强”。</p>
+<h3 id="_3">第三阶段：我开始把系统拆成层</h3>
+<p>我不再把 AI 看成一个聊天人格，而是看成一个操作系统雏形。</p>
+<p>一个操作系统必须有：</p>
+<ul>
+<li>输入层；</li>
+<li>工具层；</li>
+<li>状态层；</li>
+<li>证据层；</li>
+<li>审批层；</li>
+<li>回滚与停止机制；</li>
+<li>长期记忆与知识库；</li>
+<li>多代理协作边界。</li>
+</ul>
+<p>TITAN 正是在这个拆层过程中形成的。</p>
+<h3 id="_4">第四阶段：我选择蜥蜴，而不是神像</h3>
+<p>很多 AI 系统喜欢把自己包装成神、龙、超级大脑。</p>
+<p>但我更喜欢蜥蜴。</p>
+<p>因为蜥蜴代表的是一种更现实的智能：低姿态、强感知、能适应、会更新、知道什么时候断尾保命。</p>
+<p>这让我对 TITAN 的方向更加清楚：</p>
+<ul>
+<li>它可以强大，但不能傲慢；</li>
+<li>它可以进化，但不能失控；</li>
+<li>它可以记忆，但不能偷看；</li>
+<li>它可以执行，但不能自批；</li>
+<li>它可以自动化，但必须先学会停止。</li>
+</ul>
+<p>这就是 TITAN 的气质。</p>
+<hr />
+<h2 id="titan-ai">六、TITAN 与普通 AI 自动化的区别</h2>
+<p>很多自动化系统强调的是“自动跑”。</p>
+<p>TITAN 强调的是：</p>
+<pre><code class="language-text">先证明，后执行；
+先审查，后扩权；
+先留下证据，后进入下一步；
+先定义停止线，再讨论自动化。
+</code></pre>
+<p>它与普通 AI 自动化的区别可以这样看：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>普通自动化</th>
+<th>TITAN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心目标</td>
+<td>尽快完成任务</td>
+<td>可控、可审计、可进化地完成任务</td>
+</tr>
+<tr>
+<td>证据</td>
+<td>日志或聊天片段</td>
+<td>Markdown truth + audit ledger + review packet</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>容易被一次性授权放大</td>
+<td>明确分层、scope、action id、max-actions</td>
+</tr>
+<tr>
+<td>执行</td>
+<td>直接跑命令</td>
+<td>allowlist + approval + stop line</td>
+</tr>
+<tr>
+<td>记忆</td>
+<td>容易混在上下文里</td>
+<td>区分 memory、skill、Obsidian、ledger、source path</td>
+</tr>
+<tr>
+<td>风险</td>
+<td>事后发现</td>
+<td>前置声明 execution_boundary</td>
+</tr>
+<tr>
+<td>自治</td>
+<td>越自动越好</td>
+<td>先手动门控，再 soak，再考虑升级</td>
+</tr>
+</tbody>
+</table>
+<p>这也是我认为 TITAN 有价值的地方：它不是“更会装作聪明”，而是更愿意把自己的行为暴露给审查。</p>
+<hr />
+<h2 id="titan_4">七、TITAN 的未来展望</h2>
+<p><img alt="TITAN 未来个人 AI 操作系统" src="./article-illustrations/06-future-personal-ai-os.final-16x9.png" /></p>
+<p>TITAN 当前还只是一个正在形成的系统，但它的方向已经很明确。</p>
+<p>未来我希望它逐渐成为我的个人 AI 控制中枢。</p>
+<h3 id="1">1. 从状态面板走向真正的控制塔</h3>
+<p>当前 TITAN 已经能生成状态、进度、健康、审查包和审批卡。</p>
+<p>下一步可以把这些内容整合成更直观的控制塔：</p>
+<ul>
+<li>当前系统健康；</li>
+<li>当前待审批事项；</li>
+<li>当前 dirty worktree；</li>
+<li>当前运行中的 runner；</li>
+<li>当前社媒/社群风险；</li>
+<li>当前 Obsidian / 第二大脑归档状态；</li>
+<li>当前所有外部写动作的确认队列。</li>
+</ul>
+<p>这会让 TITAN 从“命令行状态工具”进化成“个人 AI 运营驾驶舱”。</p>
+<h3 id="2">2. 从手动报告走向稳定的证据脊柱</h3>
+<p>TITAN 的未来不应该依赖临时总结。</p>
+<p>它需要持续强化 Evidence Spine：</p>
+<ul>
+<li>所有重要输出进入 Markdown truth layer；</li>
+<li>所有运行事件进入 JSONL / SQLite audit ledger；</li>
+<li>所有可搜索索引都可重建；</li>
+<li>所有 Obsidian 归档都保留来源路径；</li>
+<li>所有敏感内容都只保留引用和摘要，不复制原文。</li>
+</ul>
+<p>这会让我的 AI 系统从“聊天记录驱动”转向“证据驱动”。</p>
+<h3 id="3-one-shot">3. 从 one-shot 验证走向可控例行任务</h3>
+<p>L5.7 one-shot routine 是一个关键门槛。</p>
+<p>它代表 TITAN 可以在明确批准后执行固定 allowlist 验证，例如：</p>
+<ul>
+<li>Harness 检查；</li>
+<li>Titan 状态 smoke；</li>
+<li>JSON 模板校验；</li>
+<li>未来更多低风险、本地、可回滚的验证动作。</li>
+</ul>
+<p>但这不意味着马上开启高自治。</p>
+<p>TITAN 的未来应该遵守 soak policy：</p>
+<ul>
+<li>至少三次成功的手动 one-shot；</li>
+<li>干净的 audit ledger；</li>
+<li>没有 kill-switch block；</li>
+<li>每次升级都需要新的 Kurt 决策；</li>
+<li>禁止自动升级自己的权限。</li>
+</ul>
+<h3 id="4">4. 从单一系统走向多分身协作协议</h3>
+<p>我长期会有多个 Kurtty 系列分身：社媒、研究、开发、归档、运营、社群、爬虫等。</p>
+<p>TITAN 可以成为这些分身的上层协调协议：</p>
+<ul>
+<li>哪个分身负责观察；</li>
+<li>哪个分身负责写草稿；</li>
+<li>哪个分身负责审查风险；</li>
+<li>哪个分身负责执行本地验证；</li>
+<li>哪些动作必须回到 Kurt 批准；</li>
+<li>哪些产物进入 Obsidian；</li>
+<li>哪些长期沉淀成 skills。</li>
+</ul>
+<p>最终，TITAN 不是一个单独 AI，而是一套让多个 AI 分身不会互相踩线的控制结构。</p>
+<h3 id="5-ai">5. 从个人工具走向个人 AI 操作系统</h3>
+<p>长期看，TITAN 可以成为我个人 AI 操作系统的骨架。</p>
+<p>它会连接：</p>
+<ul>
+<li>Hermes runtime；</li>
+<li>Obsidian 第二大脑；</li>
+<li>Proton Drive 长期归档；</li>
+<li>Telegram 工作群；</li>
+<li>Discord 社群；</li>
+<li>X / Reddit 社媒运营；</li>
+<li>GitHub 项目；</li>
+<li>本地脚本与自动化；</li>
+<li>敏感凭证与权限边界；</li>
+<li>每日/每周/每月的运营报告。</li>
+</ul>
+<p>但它必须一直保留一个底层原则：</p>
+<blockquote>
+<p>TITAN 可以越来越像操作系统，但 Kurt 必须始终是 root of trust。</p>
+</blockquote>
+<hr />
+<h2 id="ai-ai">八、结语：我想造的不是 AI 神，而是 AI 甲胄</h2>
+<p>TITAN 对我来说，不是一个神坛上的 AI。</p>
+<p>它更像一副甲胄：</p>
+<ul>
+<li>Hermes 是肌肉和工具；</li>
+<li>Harness 是骨架和验证；</li>
+<li>Obsidian 是记忆和地图；</li>
+<li>第二大脑是知识检索层；</li>
+<li>Audit Ledger 是黑匣子；</li>
+<li>Approval Gate 是刹车；</li>
+<li>蜥蜴化身是它的灵魂隐喻。</li>
+</ul>
+<p>这副甲胄不是为了让我放弃判断，而是为了放大判断。</p>
+<p>不是为了让我把控制权交出去，而是为了让我能管理更复杂的 AI 系统。</p>
+<p>不是为了让 AI 自己成为主人，而是为了让 AI 在长期运行中保持秩序、边界、证据和成长。</p>
+<p>这就是 TITAN：</p>
+<pre><code class="language-text">一个从 Hermes 上生长出来的个人 AI 控制方案；
+一个以证据为脊柱、以审批为刹车、以蜥蜴为化身的系统；
+一个还没有完全成型，但已经开始具备自我进化骨架的未来操作中枢。
+</code></pre>
+<p>它现在还处在黄灯状态。</p>
+<p>但黄灯不是失败。</p>
+<p>黄灯意味着系统还在提醒我：慢一点，审查一下，别急着放权。</p>
+<p>对 TITAN 来说，这正是健康的开始。</p></article></main></body></html>

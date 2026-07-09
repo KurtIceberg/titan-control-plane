@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness.local/schemas/titan-memory-spine-event-v0.1.schema.json",
+  "title": "Titan Memory Spine Event v0.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "spine_protocol_id",
+    "event_id",
+    "generated_at",
+    "scope",
+    "kind",
+    "source",
+    "truth",
+    "state",
+    "index",
+    "risk",
+    "evidence_chain",
+    "privacy",
+    "execution_boundary",
+    "approval",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "spine_protocol_id": {"type": "string", "const": "titan-memory-spine-v0.1"},
+    "event_id": {"type": "string", "pattern": "^tms_[a-zA-Z0-9_.:-]+$"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "scope": {
+      "type": "string",
+      "enum": ["titan", "harness", "second-brain", "obsidian", "hermes-runtime-sanitized"]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "task_pack",
+        "approval_card",
+        "execution_receipt",
+        "review_packet",
+        "health_radar_summary",
+        "control_tower_status",
+        "second_brain_status",
+        "obsidian_status",
+        "runtime_status_snapshot",
+        "design_note"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": ["path", "content_included", "content_digest"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "content_included": {"type": "boolean", "const": false},
+        "content_digest": {"type": ["string", "null"]},
+        "summary": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "truth": {
+      "type": "object",
+      "required": ["markdown_path", "source_of_truth", "git_versionable"],
+      "properties": {
+        "markdown_path": {"type": "string", "minLength": 1},
+        "source_of_truth": {"type": "boolean", "const": true},
+        "git_versionable": {"type": "boolean", "const": true},
+        "write_status": {"type": "string", "enum": ["planned", "drafted", "written", "not_applicable"]}
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "required": ["sqlite_table", "queued", "lsn"],
+      "properties": {
+        "sqlite_table": {"type": "string", "const": "spine_events"},
+        "queued": {"type": "boolean"},
+        "lsn": {"type": ["integer", "null"], "minimum": 0},
+        "status": {"type": "string", "enum": ["draft", "pending", "indexed", "failed", "blocked"]}
+      },
+      "additionalProperties": false
+    },
+    "index": {
+      "type": "object",
+      "required": ["rebuildable", "index_path", "semantic_index_enabled"],
+      "properties": {
+        "rebuildable": {"type": "boolean", "const": true},
+        "index_path": {"type": ["string", "null"]},
+        "semantic_index_enabled": {"type": "boolean", "const": false},
+        "keyword_index_enabled": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "risk": {"type": "string", "enum": ["low", "medium", "high", "blocked"]},
+    "evidence_chain": {
+      "type": "object",
+      "required": ["paths", "summaries_only", "source_content_copied"],
+      "properties": {
+        "paths": {"type": "array", "items": {"type": "string"}},
+        "summaries_only": {"type": "boolean", "const": true},
+        "source_content_copied": {"type": "boolean", "const": false}
+      },
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "contains_private_data",
+        "reads_sessions",
+        "reads_logs",
+        "reads_memory_db",
+        "stores_credentials",
+        "stores_private_telegram_content"
+      ],
+      "properties": {
+        "contains_private_data": {"type": "boolean", "const": false},
+        "reads_sessions": {"type": "boolean", "const": false},
+        "reads_logs": {"type": "boolean", "const": false},
+        "reads_memory_db": {"type": "boolean", "const": false},
+        "stores_credentials": {"type": "boolean", "const": false},
+        "stores_private_telegram_content": {"type": "boolean", "const": false}
+      },
+      "additionalProperties": false
+    },
+    "execution_boundary": {
+      "type": "object",
+      "required": [
+        "repo_local_only",
+        "runtime_mutation",
+        "writes_notes",
+        "sends_telegram",
+        "restarts_services",
+        "backup_or_restore",
+        "cloud_or_offsite_sync",
+        "commits_changes",
+        "creates_candidate_patches",
+        "applies_repairs",
+        "grants_approval"
+      ],
+      "properties": {
+        "repo_local_only": {"type": "boolean", "const": true},
+        "runtime_mutation": {"type": "boolean", "const": false},
+        "writes_notes": {"type": "boolean", "const": false},
+        "sends_telegram": {"type": "boolean", "const": false},
+        "restarts_services": {"type": "boolean", "const": false},
+        "backup_or_restore": {"type": "boolean", "const": false},
+        "cloud_or_offsite_sync": {"type": "boolean", "const": false},
+        "commits_changes": {"type": "boolean", "const": false},
+        "creates_candidate_patches": {"type": "boolean", "const": false},
+        "applies_repairs": {"type": "boolean", "const": false},
+        "grants_approval": {"type": "boolean", "const": false}
+      },
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "required": ["requires_fresh_approval", "archive_permission_granted"],
+      "properties": {
+        "requires_fresh_approval": {"type": "boolean"},
+        "archive_permission_granted": {"type": "boolean", "const": false}
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": ["errors", "warnings"],
+      "properties": {
+        "errors": {"type": "array", "items": {"type": "string"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

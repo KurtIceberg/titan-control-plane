@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-l5-routine-evolution-autopilot-v0.1",
+  "status": "design_only",
+  "mode": "bounded_routine_evolution_protocol",
+  "l5_state": "not_executable",
+  "permission_ladder": {
+    "l0_observe": "open",
+    "l1_diagnose": "open",
+    "l2_sandbox_patch": "gated",
+    "l3_verified_candidate": "gated",
+    "l4_human_gated_limited_action": "explicit_kurt_approval_required",
+    "l5_bounded_routine_evolution": "design_only_not_open_for_execution"
+  },
+  "allowed_future_routine_classes": [
+    "routine_status_digest",
+    "routine_health_radar_refresh",
+    "routine_proposal_refresh",
+    "routine_approval_card_refresh",
+    "routine_validation_smoke",
+    "routine_review_packet_draft",
+    "routine_experience_absorption_draft"
+  ],
+  "execution_boundary": {
+    "design_only": true,
+    "daemon_created": false,
+    "cron_created": false,
+    "runtime_hook_created": false,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_candidate_patches": false,
+    "applies_repairs": false,
+    "self_approval_allowed": false,
+    "widens_allowlist": false
+  },
+  "required_future_gates_before_execution": [
+    "exact_allowlist",
+    "per_action_rollback_plan",
+    "audit_log",
+    "kill_switch",
+    "time_action_token_budget",
+    "stale_context_guard",
+    "dirty_worktree_guard",
+    "no_self_approval_invariant",
+    "contract_tests_for_reject_paths",
+    "fresh_kurt_approval_for_exact_executable_scope"
+  ],
+  "stop_lines": [
+    "runtime_or_profile_config_mutation",
+    "telegram_send_or_specialist_mention",
+    "service_restart",
+    "secrets_private_data_raw_logs_sessions_memory_db_reads",
+    "patch_or_repair_apply",
+    "backup_restore_cloud_sync_production_mutation",
+    "commit_push_release_deploy_archive",
+    "self_approval_or_allowlist_widening"
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": []
+  }
+}

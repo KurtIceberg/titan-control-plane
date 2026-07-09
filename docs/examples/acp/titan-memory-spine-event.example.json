@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "spine_protocol_id": "titan-memory-spine-v0.1",
+  "event_id": "tms_20260707_001",
+  "generated_at": "2026-07-07T00:00:00Z",
+  "scope": "titan",
+  "kind": "review_packet",
+  "source": {
+    "path": "outputs/reports/titan-review-packet-v0.8.json",
+    "content_included": false,
+    "content_digest": null,
+    "summary": "Path reference to a generated Titan review packet; no source content copied into the event."
+  },
+  "truth": {
+    "markdown_path": "memory_spine/truth/titan/2026-07-07-review-packet.md",
+    "source_of_truth": true,
+    "git_versionable": true,
+    "write_status": "planned"
+  },
+  "state": {
+    "sqlite_table": "spine_events",
+    "queued": false,
+    "lsn": null,
+    "status": "draft"
+  },
+  "index": {
+    "rebuildable": true,
+    "index_path": null,
+    "semantic_index_enabled": false,
+    "keyword_index_enabled": false
+  },
+  "risk": "low",
+  "evidence_chain": {
+    "paths": [
+      "docs/ops/TITAN_REVIEW_PACKET_LANE_V0_8.md",
+      "outputs/reports/titan-review-packet-v0.8.json"
+    ],
+    "summaries_only": true,
+    "source_content_copied": false
+  },
+  "privacy": {
+    "contains_private_data": false,
+    "reads_sessions": false,
+    "reads_logs": false,
+    "reads_memory_db": false,
+    "stores_credentials": false,
+    "stores_private_telegram_content": false
+  },
+  "execution_boundary": {
+    "repo_local_only": true,
+    "runtime_mutation": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "creates_candidate_patches": false,
+    "applies_repairs": false,
+    "grants_approval": false
+  },
+  "approval": {
+    "requires_fresh_approval": false,
+    "archive_permission_granted": false
+  },
+  "validation": {
+    "errors": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-verified-candidate-review-v0.5",
+  "status": "template",
+  "mode": "review_packet_draft",
+  "source_sandbox_lane": {
+    "path": "outputs/reports/titan-sandbox-patch-lane-v0.4.json",
+    "required": true
+  },
+  "source_sandbox_summary": {
+    "overall_color": "unknown",
+    "overall_score": 0,
+    "candidate_count": 0,
+    "sandbox_only": true,
+    "execution_allowed_now": false,
+    "warning_count": 0,
+    "error_count": 0
+  },
+  "review_summary": {
+    "packet_count": 0,
+    "ready_for_human_review_count": 0,
+    "evidence_consolidated_count": 0,
+    "approval_required_count": 0,
+    "recommended_next_slice": "titan-human-gated-apply-v0.6"
+  },
+  "review_packets": [
+    {
+      "packet_id": "review-sandbox-worktree-hygiene",
+      "source_candidate_id": "sandbox-worktree-hygiene",
+      "source_proposal_id": "repair-worktree-hygiene",
+      "source_domain_id": "worktree_hygiene",
+      "source_domain_label": "Worktree hygiene",
+      "source_domain_color": "unknown",
+      "source_domain_score": 0,
+      "packet_state": "draft_for_human_review",
+      "review_state": "review_only",
+      "verification_state": "evidence_consolidated",
+      "priority": "medium",
+      "risk_level": "low",
+      "execution_allowed_now": false,
+      "requires_fresh_approval": true,
+      "title": "",
+      "human_review_focus": [],
+      "review_findings": [],
+      "review_checklist": [],
+      "approval_requirement": {
+        "fresh_kurt_approval_required": true,
+        "approval_gate": "",
+        "approval_scope": "repo-local Titan review only"
+      },
+      "rollback_plan": [],
+      "next_step": "titan-human-gated-apply-v0.6",
+      "evidence_refs": [],
+      "source_observations": []
+    }
+  ],
+  "execution_boundary": {
+    "read_only": true,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_review_packets": false,
+    "creates_candidate_patches": false,
+    "applies_repairs": false,
+    "executes_patch_actions": false
+  },
+  "allowed_output_scope": [
+    "outputs/reports/titan-verified-candidate-review-v0.5.json",
+    "outputs/reports/titan-verified-candidate-review-v0.5.md"
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": []
+  },
+  "evidence_refs": [
+    "docs/ops/TITAN_SELF_EVOLUTION_PROTOCOL_V0_1.md",
+    "docs/ops/TITAN_SANDBOX_PATCH_LANE_V0_4.md",
+    "outputs/reports/titan-sandbox-patch-lane-v0.4.json",
+    "scripts/titan_sandbox_patch_lane.py"
+  ]
+}

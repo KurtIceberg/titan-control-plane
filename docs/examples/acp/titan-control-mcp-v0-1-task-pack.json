@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-control-mcp-v0.1",
+  "title": "Titan Control MCP v0.1",
+  "owner": "main-kurtty",
+  "assigned_profile": "main-kurtty",
+  "objective": "Package the Titan control surface as a local stdio MCP server that exposes read-only status, progress, health, Control Tower, and review-packet summaries.",
+  "context_policy": {
+    "chat_history": "do_not_include",
+    "long_docs": "link_only_until_needed",
+    "evidence": "paths_and_short_summaries_only",
+    "private_data": "forbidden"
+  },
+  "token_budget": {
+    "specialist_context_max_tokens": 1600,
+    "history_policy": "off_by_default",
+    "overflow_action": "summarize_then_continue"
+  },
+  "loop_budget": {
+    "max_rounds": 4,
+    "max_tool_calls": 16,
+    "max_wall_minutes": 20,
+    "stop_on_repeated_failure": true
+  },
+  "expected_outputs": [
+    "docs/ops/TITAN_CONTROL_MCP_V0_1.md",
+    ".harness/templates/titan-control-mcp.json",
+    "docs/examples/acp/titan-control-mcp-v0-1-task-pack.json",
+    "scripts/titan_control_mcp.py"
+  ],
+  "output_schema": [
+    "protocol_id == titan-control-mcp-v0.1",
+    "transport == stdio",
+    "execution_boundary.read_only is true",
+    "all mutation side-effect flags are false",
+    "tools include titan_status and titan_progress"
+  ],
+  "permission_envelope": {
+    "allowed": [
+      "Read repo-local Titan/Harness generated reports and source-controlled docs",
+      "Run existing repo-local report builders in process without writing reports",
+      "Serve MCP over stdio only",
+      "Return summarized JSON content to the caller"
+    ],
+    "forbidden": [
+      "No Hermes runtime/profile/config mutation",
+      "No Telegram send or specialist @mention",
+      "No service/gateway/profile restart",
+      "No secrets, .env, raw logs, sessions, memory databases, private Telegram content, or production rows",
+      "No backup, restore, cloud/offsite sync, production mutation, commit, archive, or patch application without Kurt approval"
+    ]
+  },
+  "verification": [
+    "python3 -m json.tool .harness/templates/titan-control-mcp.json",
+    "python3 -m json.tool docs/examples/acp/titan-control-mcp-v0-1-task-pack.json",
+    "python3 -m py_compile scripts/titan_control_mcp.py tests/test_harness_contract.py scripts/check_harness.py",
+    "python3 scripts/titan_control_mcp.py --list-tools",
+    "python3 scripts/titan_control_mcp.py --once titan_status",
+    "python3 scripts/titan_control_mcp.py --once titan_progress",
+    "python3 scripts/check_harness.py",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q -k 'titan_control_mcp'",
+    "git diff --check"
+  ],
+  "privacy_policy": {
+    "store_private_telegram_content": false,
+    "store_credentials": false,
+    "read_sessions_or_logs": false,
+    "write_formal_obsidian_archive": false
+  },
+  "archive_policy": {
+    "archive_permission_granted": false,
+    "requires_kurt_archive_command": true
+  }
+}

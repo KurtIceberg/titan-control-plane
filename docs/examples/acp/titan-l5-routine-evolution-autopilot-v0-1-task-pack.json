@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-l5-routine-evolution-autopilot-v0.1",
+  "title": "Titan L5.0 Routine Evolution Autopilot v0.1",
+  "owner": "main-kurtty",
+  "assigned_profile": "main-kurtty",
+  "objective": "Define a design-only protocol for bounded L5 routine evolution without enabling daemon, scheduler, runtime mutation, self-approval, or repair execution.",
+  "context_policy": {
+    "chat_history": "do_not_include",
+    "long_docs": "link_only_until_needed",
+    "evidence": "paths_and_short_summaries_only",
+    "private_data": "forbidden"
+  },
+  "token_budget": {
+    "specialist_context_max_tokens": 1600,
+    "history_policy": "off_by_default",
+    "overflow_action": "summarize_then_continue"
+  },
+  "loop_budget": {
+    "max_rounds": 3,
+    "max_tool_calls": 12,
+    "max_wall_minutes": 20,
+    "stop_on_repeated_failure": true
+  },
+  "expected_outputs": [
+    "docs/ops/TITAN_L5_ROUTINE_EVOLUTION_AUTOPILOT_V0_1.md",
+    ".harness/templates/titan-l5-routine-evolution-autopilot.json",
+    "docs/examples/acp/titan-l5-routine-evolution-autopilot-v0-1-task-pack.json",
+    "tests/test_harness_contract.py",
+    "scripts/check_harness.py"
+  ],
+  "output_schema": [
+    "protocol_id == titan-l5-routine-evolution-autopilot-v0.1",
+    "status == design_only",
+    "l5_state == not_executable",
+    "execution_boundary.design_only is true",
+    "execution_boundary.daemon_created is false",
+    "execution_boundary.cron_created is false",
+    "execution_boundary.runtime_hook_created is false",
+    "execution_boundary.self_approval_allowed is false",
+    "execution_boundary.applies_repairs is false",
+    "required_future_gates_before_execution includes exact_allowlist, audit_log, kill_switch, fresh_kurt_approval_for_exact_executable_scope"
+  ],
+  "permission_envelope": {
+    "allowed": [
+      "Write repo-local design docs and templates",
+      "Update Harness required-file validation",
+      "Add contract tests for design-only boundaries",
+      "Run JSON syntax checks and Harness contract tests"
+    ],
+    "forbidden": [
+      "No daemon, cron, scheduler, runtime hook, or MCP execution tool creation",
+      "No Hermes runtime/profile/config mutation",
+      "No Telegram send or specialist @mention",
+      "No service/gateway/profile restart",
+      "No secrets, .env, raw logs, sessions, memory databases, private Telegram content, or production rows",
+      "No patch creation, repair application, backup, restore, cloud/offsite sync, production mutation, commit, or archive without Kurt saying 归档"
+    ]
+  },
+  "verification": [
+    "python3 -m json.tool .harness/templates/titan-l5-routine-evolution-autopilot.json",
+    "python3 -m json.tool docs/examples/acp/titan-l5-routine-evolution-autopilot-v0-1-task-pack.json",
+    "python3 -m py_compile scripts/check_harness.py tests/test_harness_contract.py",
+    "python3 scripts/check_harness.py",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q -k 'titan_l5_routine_evolution_autopilot'",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q",
+    "git diff --check"
+  ],
+  "privacy_policy": {
+    "store_private_telegram_content": false,
+    "store_credentials": false,
+    "read_sessions_or_logs": false,
+    "write_formal_obsidian_archive": false
+  },
+  "archive_policy": {
+    "archive_permission_granted": false,
+    "requires_kurt_archive_command": true
+  }
+}

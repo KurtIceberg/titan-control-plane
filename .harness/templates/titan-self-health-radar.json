@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-self-health-radar-v0.2",
+  "status": "template",
+  "overall_color": "unknown",
+  "overall_score": 0,
+  "health_domains": [
+    {
+      "id": "self_evolution_protocol",
+      "label": "Self-evolution protocol",
+      "color": "unknown",
+      "score": 0,
+      "repair_level": "L0",
+      "observations": [],
+      "evidence_refs": [],
+      "recommended_action": "observe"
+    }
+  ],
+  "self_evolution_permissions": {
+    "current_level": "L0_observe",
+    "max_allowed_without_fresh_approval": "L3_verified_candidate",
+    "l4_requires_kurt_approval": true,
+    "l5_enabled": false,
+    "auto_repair_enabled": false,
+    "creates_repair_patches": false
+  },
+  "boundaries": {
+    "read_only": true,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false
+  },
+  "recommended_next_slice": "titan-repair-proposal-generator-v0.3",
+  "validation": {
+    "errors": [],
+    "warnings": []
+  },
+  "evidence_refs": [
+    "docs/ops/TITAN_SELF_EVOLUTION_PROTOCOL_V0_1.md",
+    "docs/ops/TITAN_SELF_HEALTH_RADAR_V0_2.md",
+    "scripts/titan_self_health_radar.py"
+  ]
+}

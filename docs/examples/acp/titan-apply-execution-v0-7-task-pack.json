@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-apply-execution-v0.7",
+  "title": "合体泰坦系统 Apply Execution Lane v0.7",
+  "owner": "main-kurtty",
+  "assigned_profile": "main-kurtty",
+  "objective": "Turn the human-gated apply approval card into a non-executing apply-execution receipt template and validate required post-action evidence fields.",
+  "context_policy": {
+    "chat_history": "do_not_include",
+    "long_docs": "link_only_until_needed",
+    "evidence": "paths_and_short_summaries_only",
+    "private_data": "forbidden"
+  },
+  "token_budget": {
+    "specialist_context_max_tokens": 1800,
+    "history_policy": "off_by_default",
+    "overflow_action": "summarize_then_continue"
+  },
+  "loop_budget": {
+    "max_rounds": 4,
+    "max_tool_calls": 18,
+    "max_wall_minutes": 20,
+    "stop_on_repeated_failure": true
+  },
+  "input_bundle": [
+    "docs/ops/TITAN_SELF_EVOLUTION_PROTOCOL_V0_1.md",
+    "docs/ops/TITAN_HUMAN_GATED_APPLY_LANE_V0_6.md",
+    "docs/ops/TITAN_APPLY_EXECUTION_LANE_V0_7.md",
+    "outputs/reports/titan-human-gated-apply-v0.6.json",
+    ".harness/templates/titan-apply-execution.json",
+    "scripts/titan_human_gated_apply.py"
+  ],
+  "expected_outputs": [
+    "scripts/titan_apply_execution.py",
+    "outputs/reports/titan-apply-execution-v0.7.json",
+    "outputs/reports/titan-apply-execution-v0.7.md"
+  ],
+  "output_schema": [
+    "protocol_id == titan-apply-execution-v0.7",
+    "source_approval_gate.protocol_id == titan-human-gated-apply-v0.6",
+    "apply receipts are non-executing templates",
+    "execution_authorized is false until Kurt explicitly approves",
+    "execution_performed is false in generated templates",
+    "execution_boundary keeps all side-effect flags false"
+  ],
+  "permission_envelope": {
+    "allowed": [
+      "Read repo-local Titan protocol, approval report, template, and script artifacts",
+      "Run existing repo-local status generators",
+      "Write generated reports under outputs/reports/",
+      "Update repo-local docs/tests/checker artifacts for this slice"
+    ],
+    "forbidden": [
+      "No Hermes runtime/profile/config mutation",
+      "No Telegram send or specialist @mention",
+      "No service/gateway/profile restart",
+      "No secrets, .env, raw logs, sessions, memory databases, private Telegram content, or production rows",
+      "No backup, restore, cloud/offsite sync, production mutation, commit, archive, or patch application without Kurt approval"
+    ]
+  },
+  "verification": [
+    "python3 -m json.tool .harness/templates/titan-apply-execution.json >/tmp/titan-apply-execution-template.json",
+    "python3 -m py_compile scripts/titan_apply_execution.py tests/test_harness_contract.py scripts/check_harness.py",
+    "python3 scripts/titan_apply_execution.py --format json",
+    "python3 scripts/titan_apply_execution.py --format markdown",
+    "python3 scripts/check_harness.py",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q -k 'titan_apply_execution'",
+    "git diff --check"
+  ],
+  "privacy_policy": {
+    "store_private_telegram_content": false,
+    "store_credentials": false,
+    "read_sessions_or_logs": false,
+    "write_formal_obsidian_archive": false
+  },
+  "archive_policy": {
+    "archive_permission_granted": false,
+    "requires_kurt_archive_command": true
+  },
+  "fan_in_evidence": [
+    "Generated apply receipt JSON path",
+    "Generated apply receipt Markdown path",
+    "Harness check output",
+    "Focused contract test output",
+    "Diff whitespace check output"
+  ]
+}

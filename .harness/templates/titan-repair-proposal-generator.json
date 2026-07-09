@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-repair-proposal-generator-v0.3",
+  "status": "template",
+  "mode": "non_executing_draft",
+  "source_radar": {
+    "path": "outputs/reports/titan-self-health-radar-v0.2.json",
+    "required": true
+  },
+  "source_health": {
+    "overall_color": "unknown",
+    "overall_score": 0,
+    "domain_count": 0,
+    "warning_count": 0,
+    "error_count": 0
+  },
+  "proposal_summary": {
+    "proposal_count": 0,
+    "yellow_domain_count": 0,
+    "red_domain_count": 0,
+    "approval_required_count": 0,
+    "recommended_next_slice": "titan-sandbox-patch-lane-v0.4"
+  },
+  "repair_proposals": [
+    {
+      "proposal_id": "repair-worktree-hygiene",
+      "source_domain_id": "worktree_hygiene",
+      "source_domain_label": "Worktree hygiene",
+      "source_domain_color": "unknown",
+      "source_domain_score": 0,
+      "source_repair_level": "L1",
+      "proposal_state": "draft_requires_approval",
+      "proposal_mode": "review_only",
+      "priority": "medium",
+      "risk_level": "low",
+      "requires_fresh_approval": true,
+      "execution_allowed_now": false,
+      "title": "Close the bounded Titan slice and make it archive-ready",
+      "problem_statement": "",
+      "target_outcome": "",
+      "scope": [],
+      "non_goals": [],
+      "approval_requirement": {
+        "fresh_kurt_approval_required": true,
+        "approval_gate": "",
+        "approval_scope": "repo-local Titan repair only"
+      },
+      "verification_plan": [],
+      "rollback_plan": [],
+      "stop_conditions": [],
+      "evidence_refs": []
+    }
+  ],
+  "execution_boundary": {
+    "read_only": true,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_repair_patches": false,
+    "applies_repairs": false,
+    "executes_repair_actions": false
+  },
+  "allowed_output_scope": [
+    "outputs/reports/titan-repair-proposal-generator-v0.3.json",
+    "outputs/reports/titan-repair-proposal-generator-v0.3.md"
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": []
+  },
+  "evidence_refs": [
+    "docs/ops/TITAN_SELF_EVOLUTION_PROTOCOL_V0_1.md",
+    "docs/ops/TITAN_SELF_HEALTH_RADAR_V0_2.md",
+    "outputs/reports/titan-self-health-radar-v0.2.json",
+    "scripts/titan_self_health_radar.py"
+  ]
+}

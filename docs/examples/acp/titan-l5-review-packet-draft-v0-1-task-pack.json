@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-l5-review-packet-draft-v0.1",
+  "title": "Titan L5.4 Review Packet Draft v0.1",
+  "owner": "main-kurtty",
+  "assigned_profile": "main-kurtty",
+  "objective": "Create a manual human-review packet draft from the L5.3 health digest and metadata-only L5 ledger summaries without executing actions or authorizing any mutation.",
+  "context_policy": {
+    "chat_history": "do_not_include",
+    "long_docs": "link_only_until_needed",
+    "evidence": "paths_and_short_summaries_only",
+    "private_data": "forbidden"
+  },
+  "expected_outputs": [
+    "docs/ops/TITAN_L5_REVIEW_PACKET_DRAFT_V0_1.md",
+    ".harness/templates/titan-l5-review-packet-draft.json",
+    "docs/examples/acp/titan-l5-review-packet-draft-v0-1-task-pack.json",
+    "scripts/titan_l5_review_packet_draft.py",
+    "tests/test_harness_contract.py",
+    "scripts/check_harness.py"
+  ],
+  "output_schema": [
+    "protocol_id == titan-l5-review-packet-draft-v0.1",
+    "mode == manual_review_packet_draft",
+    "status == ready_for_human_review",
+    "review_summary.ready_for_human_review is true",
+    "review_summary.execution_allowed_now is false",
+    "decision_cards[*].requires_kurt_approval_before_action is true",
+    "decision_cards[*].execution_allowed_now is false",
+    "execution_boundary.manual_trigger_only is true",
+    "execution_boundary.writes_repo_local_review_packet is true",
+    "execution_boundary.executes_actions is false",
+    "all mutation side-effect flags are false"
+  ],
+  "permission_envelope": {
+    "allowed": [
+      "Read the L5.3 digest in memory",
+      "Read metadata-only L5 audit ledger summaries via the digest",
+      "Write repo-local review packet drafts under outputs/reports/",
+      "Update repo-local docs/templates/tests"
+    ],
+    "forbidden": [
+      "No action/check execution",
+      "No daemon, cron, scheduler, runtime hook, or always-on loop",
+      "No arbitrary shell commands",
+      "No Hermes runtime/profile/config mutation",
+      "No Telegram send or specialist @mention",
+      "No service/gateway/profile restart",
+      "No secrets, .env, raw logs, sessions, memory databases, private Telegram content, or production rows",
+      "No patch creation, repair application, backup, restore, cloud/offsite sync, production mutation, commit, or archive without Kurt saying 归档",
+      "No self-approval, approval escalation, or allowlist widening"
+    ]
+  },
+  "verification": [
+    "python3 -m json.tool .harness/templates/titan-l5-review-packet-draft.json",
+    "python3 -m json.tool docs/examples/acp/titan-l5-review-packet-draft-v0-1-task-pack.json",
+    "python3 -m py_compile scripts/titan_l5_review_packet_draft.py scripts/check_harness.py tests/test_harness_contract.py",
+    "python3 scripts/titan_l5_review_packet_draft.py --format json --no-write",
+    "python3 scripts/titan_l5_review_packet_draft.py --format markdown --no-write",
+    "python3 scripts/titan_l5_review_packet_draft.py --format json",
+    "python3 scripts/check_harness.py",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q -k 'titan_l5_review_packet_draft'",
+    "./scripts/run_tests.sh tests/test_harness_contract.py -q",
+    "git diff --check"
+  ],
+  "privacy_policy": {
+    "store_private_telegram_content": false,
+    "store_credentials": false,
+    "read_sessions_or_logs": false,
+    "write_formal_obsidian_archive": false
+  },
+  "archive_policy": {
+    "archive_permission_granted": false,
+    "requires_kurt_archive_command": true
+  }
+}

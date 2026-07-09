@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "protocol_id": "titan-l5-health-digest-v0.1",
+  "status": "manual_digest",
+  "mode": "ledger_and_health_summary",
+  "trigger": "manual_cli_only",
+  "runner": {
+    "script": "scripts/titan_l5_health_digest.py",
+    "default_command": "python3 scripts/titan_l5_health_digest.py --format json",
+    "daemon": false,
+    "cron": false,
+    "scheduler": false,
+    "runtime_hook": false
+  },
+  "inputs": {
+    "audit_ledger": "outputs/reports/titan-l5-audit-ledger.jsonl",
+    "current_health": "in_memory_titan_health_summary",
+    "current_repair_proposals": "in_memory_titan_repair_proposal_summary",
+    "current_approval_cards": "in_memory_titan_approval_card_summary",
+    "control_tower": "in_memory_harness_control_tower_summary"
+  },
+  "outputs": [
+    "outputs/reports/titan-l5-health-digest-v0.1.json",
+    "outputs/reports/titan-l5-health-digest-v0.1.md"
+  ],
+  "ledger_summary_fields": [
+    "status_counts",
+    "stop_reason_counts",
+    "actions_executed_total",
+    "actions_passed_total",
+    "actions_failed_total",
+    "kill_switch_enabled_count",
+    "latest_run_id",
+    "latest_stop_reason"
+  ],
+  "execution_boundary": {
+    "manual_trigger_only": true,
+    "reads_audit_ledger": true,
+    "writes_repo_local_digest": true,
+    "executes_actions": false,
+    "daemon_created": false,
+    "cron_created": false,
+    "scheduler_created": false,
+    "runtime_hook_created": false,
+    "mutates_hermes_runtime": false,
+    "writes_notes": false,
+    "sends_telegram": false,
+    "restarts_services": false,
+    "reads_private_data": false,
+    "backup_or_restore": false,
+    "cloud_or_offsite_sync": false,
+    "commits_changes": false,
+    "archive_permission_granted": false,
+    "creates_candidate_patches": false,
+    "applies_repairs": false,
+    "self_approval_allowed": false,
+    "widens_allowlist": false
+  },
+  "validation": {
+    "errors": [],
+    "warnings": []
+  }
+}

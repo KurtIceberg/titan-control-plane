@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-l5-soak-runbook-v0.1",
+  "title": "Titan L5.8 Soak Runbook v0.1",
+  "objective": "Close the L5 manual-gated baseline with a soak/runbook report and no automatic higher-autonomy opening.",
+  "expected_outputs": [
+    "docs/ops/TITAN_L5_SOAK_RUNBOOK_V0_1.md",
+    ".harness/templates/titan-l5-soak-runbook.json",
+    "docs/examples/acp/titan-l5-soak-runbook-v0-1-task-pack.json",
+    "scripts/titan_l5_soak_runbook.py"
+  ],
+  "output_schema": [
+    "protocol_id == titan-l5-soak-runbook-v0.1",
+    "completion_summary.l5_manual_gated_baseline_complete is true",
+    "completion_summary.higher_autonomy_open is false",
+    "soak_policy.automatic_escalation_allowed is false",
+    "execution_boundary.executes_actions is false",
+    "execution_boundary.opens_higher_autonomy is false"
+  ],
+  "permission_envelope": {
+    "allowed": ["Write repo-local soak/runbook artifacts"],
+    "forbidden": ["No action execution", "No higher-autonomy opening", "No daemon/cron/runtime hook", "No runtime mutation", "No Telegram", "No restart", "No commit/archive without 归档"]
+  },
+  "privacy_policy": {"store_private_telegram_content": false, "store_credentials": false},
+  "archive_policy": {"archive_permission_granted": false, "requires_kurt_archive_command": true}
+}

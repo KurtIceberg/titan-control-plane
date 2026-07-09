@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-l5-one-shot-routine-v0.1",
+  "title": "Titan L5.7 One-Shot Routine v0.1",
+  "objective": "Enable a single human-approved, fixed-allowlist, repo-local one-shot validation routine with kill-switch and audit-ledger gates.",
+  "expected_outputs": [
+    "docs/ops/TITAN_L5_ONE_SHOT_ROUTINE_V0_1.md",
+    ".harness/templates/titan-l5-one-shot-routine.json",
+    "docs/examples/acp/titan-l5-one-shot-routine-v0-1-task-pack.json",
+    "scripts/titan_l5_one_shot_routine.py"
+  ],
+  "output_schema": [
+    "protocol_id == titan-l5-one-shot-routine-v0.1",
+    "default run executes zero actions",
+    "valid approved run executes only requested fixed allowlist actions",
+    "kill switch enabled executes zero actions",
+    "execution_boundary.requires_valid_kurt_approval is true",
+    "execution_boundary.uses_fixed_allowlist_only is true",
+    "all mutation flags are false"
+  ],
+  "permission_envelope": {
+    "allowed": ["Run exact fixed repo-local validation checks after explicit Kurt approval flags"],
+    "forbidden": ["No arbitrary shell", "No repair apply", "No runtime mutation", "No Telegram", "No restart", "No private data", "No backup/cloud", "No self-approval", "No commit/archive without 归档"]
+  },
+  "privacy_policy": {"store_private_telegram_content": false, "store_credentials": false},
+  "archive_policy": {"archive_permission_granted": false, "requires_kurt_archive_command": true}
+}

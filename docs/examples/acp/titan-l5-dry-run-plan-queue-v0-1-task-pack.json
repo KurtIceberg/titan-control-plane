@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "task_id": "titan-l5-dry-run-plan-queue-v0.1",
+  "title": "Titan L5.6 Dry-Run Plan Queue v0.1",
+  "objective": "Generate a reviewable dry-run one-shot routine plan queue without executing actions or granting approval.",
+  "expected_outputs": [
+    "docs/ops/TITAN_L5_DRY_RUN_PLAN_QUEUE_V0_1.md",
+    ".harness/templates/titan-l5-dry-run-plan-queue.json",
+    "docs/examples/acp/titan-l5-dry-run-plan-queue-v0-1-task-pack.json",
+    "scripts/titan_l5_dry_run_plan_queue.py"
+  ],
+  "output_schema": [
+    "protocol_id == titan-l5-dry-run-plan-queue-v0.1",
+    "queue_summary.dry_run_only is true",
+    "queue_summary.execution_allowed_now is false",
+    "plan_queue[*].execution_allowed_now is false",
+    "execution_boundary.executes_actions is false"
+  ],
+  "permission_envelope": {
+    "allowed": ["Write repo-local dry-run queue artifacts"],
+    "forbidden": ["No action execution", "No approval grant", "No arbitrary shell", "No runtime mutation", "No Telegram", "No restart", "No commit/archive without 归档"]
+  },
+  "privacy_policy": {"store_private_telegram_content": false, "store_credentials": false},
+  "archive_policy": {"archive_permission_granted": false, "requires_kurt_archive_command": true}
+}
